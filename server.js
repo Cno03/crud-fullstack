@@ -8,6 +8,14 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+const path = require("path");
+
+app.use(express.static(__dirname));
+
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "index.html"));
+});
+
 // CONEXIÓN A MONGODB ATLAS
 mongoose.connect(process.env.MONGODB_URI)
 .then(() => console.log("MongoDB conectado"))
