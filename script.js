@@ -12,7 +12,9 @@ async function agregarDato() {
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify({ nombre })
+        body: JSON.stringify({
+            nombre: nombre
+        })
     });
 
     document.getElementById("nombre").value = "";
@@ -33,15 +35,27 @@ async function obtenerDatos() {
     datos.forEach(dato => {
 
         lista.innerHTML += `
-            <li>
-                ${dato.nombre}
-                <button onclick="editarDato('${dato._id}', '${dato.nombre}')">
+        <li>
+
+            <span>${dato.nombre}</span>
+
+            <div class="botones">
+
+                <button
+                    class="btn-editar"
+                    onclick="editarDato('${dato._id}','${dato.nombre}')">
                     Editar
                 </button>
-                <button onclick="eliminarDato('${dato._id}')">
+
+                <button
+                    class="btn-eliminar"
+                    onclick="eliminarDato('${dato._id}')">
                     Eliminar
                 </button>
-            </li>
+
+            </div>
+
+        </li>
         `;
     });
 }
@@ -53,9 +67,7 @@ async function editarDato(id, nombreActual) {
         nombreActual
     );
 
-    if (!nuevoNombre || nuevoNombre.trim() === "") {
-        return;
-    }
+    if (!nuevoNombre) return;
 
     await fetch(`/actualizar/${id}`, {
         method: "PUT",
@@ -76,9 +88,7 @@ async function eliminarDato(id) {
         "¿Seguro que deseas eliminar este registro?"
     );
 
-    if (!confirmar) {
-        return;
-    }
+    if (!confirmar) return;
 
     await fetch(`/eliminar/${id}`, {
         method: "DELETE"

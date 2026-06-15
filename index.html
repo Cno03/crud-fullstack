@@ -1,34 +1,48 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CRUD FullStack</title>
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-<div class="container">
+    <header>
+        <div class="logo">CRUD FullStack</div>
 
-    <h1>CRUD FullStack</h1>
+        <div class="usuario">
+            José Cano Flores
+        </div>
+    </header>
 
-    <h3>José Cano Flores</h3>
+    <div class="container">
 
-    <input
-        type="text"
-        id="nombre"
-        placeholder="Ingresa un nombre"
-    >
+        <h1>Gestión de Nombres</h1>
 
-    <button onclick="agregarDato()">
-        Agregar
-    </button>
+        <div class="formulario">
 
-    <ul id="lista"></ul>
+            <input
+                type="text"
+                id="nombre"
+                placeholder="Ingresa un nombre">
 
-</div>
+            <button
+                class="btn-agregar"
+                onclick="agregarDato()">
+                Agregar
+            </button>
 
-<script src="script.js"></script>
+        </div>
+
+        <ul id="lista"></ul>
+
+    </div>
+
+    <script src="script.js"></script>
 
 </body>
+
 </html>

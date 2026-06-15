@@ -1,32 +1,125 @@
-body {
-font-family: Arial, sans-serif;
-background: #f2f2f2;
-display: flex;
-justify-content: center;
-margin-top: 50px;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
 }
 
-.container {
-background: white;
-padding: 20px;
-border-radius: 10px;
-width: 400px;
-box-shadow: 0px 0px 10px gray;
+body{
+    background:#f5f5f5;
+    min-height:100vh;
 }
 
-input {
-width: 70%;
-padding: 10px;
+header{
+    background:white;
+    padding:25px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
 }
 
-button {
-padding: 10px;
-background: blue;
-color: white;
-border: none;
-cursor: pointer;
+.logo{
+    font-size:2rem;
+    font-weight:bold;
 }
 
-li {
-margin-top: 10px;
+.usuario{
+    font-size:1.1rem;
+    color:#333;
+}
+
+.container{
+    width:80%;
+    max-width:1100px;
+    margin:50px auto;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+h1{
+    font-size:2.5rem;
+    margin-bottom:30px;
+}
+
+.formulario{
+    display:flex;
+    gap:15px;
+    margin-bottom:30px;
+}
+
+input{
+    flex:1;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    font-size:16px;
+}
+
+input:focus{
+    outline:none;
+    border-color:black;
+}
+
+.btn-agregar{
+    background:black;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-agregar:hover{
+    transform:translateY(-2px);
+}
+
+#lista{
+    list-style:none;
+}
+
+#lista li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    margin-bottom:12px;
+    border:1px solid #eee;
+    border-radius:12px;
+    background:white;
+}
+
+.botones{
+    display:flex;
+    gap:10px;
+}
+
+.btn-editar{
+    background:#ececec;
+    border:none;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-editar:hover{
+    background:#dcdcdc;
+}
+
+.btn-eliminar{
+    background:white;
+    color:red;
+    border:1px solid #ddd;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-eliminar:hover{
+    background:#fff0f0;
 }
